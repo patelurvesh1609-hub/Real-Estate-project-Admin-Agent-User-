@@ -1,0 +1,7 @@
+<svg width="240" height="64" viewBox="0 0 240 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#2563EB"></rect>
+  <path d="M18 34.5L32 22L46 34.5V50H18V34.5Z" fill="white" opacity="0.95"></path>
+  <path d="M28 50V38H36V50" fill="#2563EB"></path>
+  <text x="78" y="34" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#111827">Real Estate</text>
+  <text x="78" y="52" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#6B7280">Property Portal Dashboard</text>
+</svg>
