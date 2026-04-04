@@ -4,17 +4,11 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>@yield('title','User Panel')</title>
+    <title>@yield('title','SmartEstate Portal - User Panel')</title>
 
-    {{-- ✅ DASHBOARD CSS --}}
     <link rel="stylesheet" href="{{ asset('assets/css/dashboard.css') }}">
 </head>
 <body>
-
-<!-- {{-- ✅ LOADING SPINNER --}}
-<div id="page-loader">
-    <div class="loader"></div>
-</div> -->
 
 <div class="app">
 
@@ -22,9 +16,9 @@
     <aside class="sidebar">
 
         <div class="brand">
-            <div class="brand-badge"></div>
+            <div class="brand-badge">SE</div>
             <div>
-                <h1>Real Estate</h1>
+                <h1>SmartEstate Portal</h1>
                 <p>User Panel</p>
             </div>
         </div>
@@ -41,8 +35,6 @@
             <a href="{{ route('user.profile') }}" class="{{ request()->routeIs('user.profile') ? 'active' : '' }}">
                 Profile
             </a>
-
-            {{-- ❌ No Messages --}}
         </nav>
 
         <div class="sidebar-footer">
@@ -57,7 +49,7 @@
         <div class="topbar">
             <div class="page-title">
                 <h2>@yield('pageTitle','Dashboard')</h2>
-                <p>Welcome back 👋</p>
+                <p>Welcome to SmartEstate Portal 👋</p>
             </div>
 
             <div class="top-actions">
@@ -70,7 +62,6 @@
             </div>
         </div>
 
-        {{-- Alerts --}}
         @if(session('success'))
             <div class="alert success"><strong>{{ session('success') }}</strong></div>
         @endif
@@ -85,7 +76,6 @@
 
 </div>
 
-{{-- ✅ DASHBOARD JS --}}
 <script src="{{ asset('assets/js/dashboard.js') }}"></script>
 
 </body>

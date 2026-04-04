@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
 use App\Models\Category;
+use App\Models\PropertyRating;
 
 class Property extends Model
 {
@@ -31,15 +32,19 @@ class Property extends Model
     |--------------------------------------------------------------------------
     */
 
-    // Property belongs to Category
     public function category()
     {
         return $this->belongsTo(Category::class, 'category_id');
     }
 
-    // Property belongs to Agent (User)
     public function agent()
     {
         return $this->belongsTo(User::class, 'agent_id');
+    }
+
+    // ✅ IMPORTANT (this was missing / wrong)
+    public function ratings()
+    {
+        return $this->hasMany(PropertyRating::class, 'property_id');
     }
 }

@@ -2,17 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\LoginMail;
+use App\Mail\WelcomeMail;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 
 class AuthController extends Controller
 {
-    // -------------------------
-    // SHOW PAGES
-    // -------------------------
     public function showLogin()
     {
         return view('auth.login');
@@ -23,39 +23,38 @@ class AuthController extends Controller
         return view('auth.register');
     }
 
-    // -------------------------
-    // REGISTER (POST)
-    // -------------------------
     public function register(Request $request)
     {
         $request->validate([
             'name'     => 'required|string|max:100',
             'email'    => 'required|email|unique:users,email',
-            'phone'    => 'nullable|string|max:20',              // ✅ ADD PHONE
-            'role'     => ['required', Rule::in(['user','agent'])],
+            'phone'    => 'nullable|string|max:20',
+            'role'     => ['required', Rule::in(['user', 'agent'])],
             'password' => 'required|min:6|confirmed',
         ]);
 
         $user = User::create([
             'name'     => $request->name,
             'email'    => $request->email,
-            'phone'    => $request->phone,                       // ✅ SAVE PHONE
+            'phone'    => $request->phone,
             'role'     => $request->role,
             'password' => Hash::make($request->password),
         ]);
+
+        try {
+            Mail::to($user->email)->send(new WelcomeMail($user));
+        } catch (\Exception $e) {
+        }
 
         Auth::login($user);
         $request->session()->regenerate();
 
         return match ($user->role) {
-            'agent'  => redirect()->route('agent.dashboard'),
-            default  => redirect()->route('user.dashboard'),
+            'agent' => redirect()->route('agent.dashboard')->with('success', 'Registered successfully.'),
+            default => redirect()->route('user.dashboard')->with('success', 'Registered successfully.'),
         };
     }
 
-    // -------------------------
-    // LOGIN (POST)
-    // -------------------------
     public function login(Request $request)
     {
         $request->validate([
@@ -68,7 +67,14 @@ class AuthController extends Controller
         if (Auth::attempt($request->only('email', 'password'), $remember)) {
             $request->session()->regenerate();
 
-            return match (auth()->user()->role) {
+            $user = auth()->user();
+
+            try {
+                Mail::to($user->email)->send(new LoginMail($user));
+            } catch (\Exception $e) {
+            }
+
+            return match ($user->role) {
                 'admin' => redirect()->route('admin.dashboard'),
                 'agent' => redirect()->route('agent.dashboard'),
                 default => redirect()->route('user.dashboard'),
@@ -80,9 +86,6 @@ class AuthController extends Controller
             ->with('error', 'Invalid email or password');
     }
 
-    // -------------------------
-    // LOGOUT
-    // -------------------------
     public function logout(Request $request)
     {
         Auth::logout();

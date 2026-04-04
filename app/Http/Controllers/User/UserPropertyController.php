@@ -10,23 +10,32 @@ class UserPropertyController extends Controller
 {
     public function index(Request $request)
     {
-        $q = $request->get('q');
+        $search = trim((string) $request->get('search'));
 
-        $properties = Property::with(['category','agent'])
-            ->when($q, fn($qr) => $qr->where('title', 'like', "%{$q}%"))
+        $properties = Property::with(['category', 'agent'])
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('title', 'like', "%{$search}%")
+                      ->orWhere('location', 'like', "%{$search}%")
+                      ->orWhere('address', 'like', "%{$search}%")
+                      ->orWhere('description', 'like', "%{$search}%");
+                });
+            })
             ->latest()
             ->paginate(9)
             ->withQueryString();
 
-        return view('user.properties.index', compact('properties', 'q'));
+        return view('user.properties.index', compact('properties', 'search'));
     }
 
     public function show(Property $property)
     {
-        $property->load(['category','agent']);
+        $property->load([
+            'category',
+            'agent',
+            'ratings',
+        ]);
 
         return view('user.properties.show', compact('property'));
     }
-
-    
 }

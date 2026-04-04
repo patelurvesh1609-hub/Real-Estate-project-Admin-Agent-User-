@@ -38,6 +38,7 @@
                     <th>Agent</th>
                     <th>Category</th>
                     <th style="width:140px;">Price</th>
+                    <th style="width:130px;">Rating</th>
                     <th style="width:120px;">Status</th>
                     <th style="width:120px;">Featured</th>
                     <th style="width:240px;">Action</th>
@@ -47,7 +48,6 @@
             <tbody>
             @forelse($properties as $p)
 
-                {{-- CLICKABLE ROW --}}
                 <tr class="click-row"
                     onclick="window.location='{{ route('admin.properties.show',$p->id) }}'">
 
@@ -83,6 +83,27 @@
                     {{-- PRICE --}}
                     <td>
                         ₹ {{ number_format((float)$p->price, 2) }}
+                    </td>
+
+                    {{-- RATING --}}
+                    <td>
+                        @php
+                            $avgRating = $p->ratings->avg('rating');
+                            $totalRatings = $p->ratings->count();
+                        @endphp
+
+                        @if($totalRatings > 0)
+                            <div style="line-height:1.4;">
+                                <div style="color:#f59e0b; font-weight:700;">
+                                    ⭐ {{ number_format($avgRating, 1) }}
+                                </div>
+                                <small style="color:var(--muted);">
+                                    {{ $totalRatings }} review(s)
+                                </small>
+                            </div>
+                        @else
+                            <span style="color:var(--muted);">No rating</span>
+                        @endif
                     </td>
 
                     {{-- STATUS --}}
@@ -136,7 +157,7 @@
 
             @empty
                 <tr>
-                    <td colspan="8" style="padding:14px;color:var(--muted);">
+                    <td colspan="9" style="padding:14px;color:var(--muted);">
                         No properties found.
                     </td>
                 </tr>
@@ -161,7 +182,6 @@
     background: rgba(255,255,255,.03);
 }
 
-/* IMAGE STYLE */
 .table-thumb{
     width:70px;
     height:55px;

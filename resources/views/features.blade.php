@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Real Estate - Features</title>
+    <title>SmartEstate Portal</title>
 
     <style>
         body{
@@ -53,7 +53,7 @@
 
 <div class="page">
 
-    <div class="title">Real Estate Project Guide</div>
+    <div class="title">SmartEstate Portal Guide</div>
 
     <h2>Admin Features</h2>
     <ol>

@@ -31,3 +31,23 @@ Route::get('/features', function () {
 require __DIR__.'/admin.php';
 require __DIR__.'/agent.php';
 require __DIR__.'/user.php';
+use App\Http\Controllers\Admin\AdminController;
+
+Route::prefix('admin')->middleware(['auth','role:admin'])->group(function () {
+
+    Route::get('/agents', [AdminController::class, 'agents'])->name('admin.agents.index');
+
+    Route::get('/users', [AdminController::class, 'users'])->name('admin.users.index');
+
+});
+
+use Illuminate\Support\Facades\Mail;
+
+Route::get('/test-mail', function () {
+    Mail::raw('Test email from SmartEstate Portal', function ($msg) {
+        $msg->to('patelurvesh1008@gmail.com')
+            ->subject('Test Mail');
+    });
+
+    return 'Mail Sent!';
+});

@@ -13,12 +13,21 @@ return new class extends Migration
     {
         Schema::create('property_ratings', function (Blueprint $table) {
             $table->id();
-$table->foreignId('property_id')->constrained()->cascadeOnDelete();
-$table->foreignId('user_id')->constrained()->cascadeOnDelete();
-$table->unsignedTinyInteger('rating'); // 1..5
-$table->unique(['property_id','user_id']);
-$table->timestamps();
 
+            $table->foreignId('property_id')
+                ->constrained()
+                ->cascadeOnDelete();
+
+            $table->foreignId('user_id')
+                ->constrained()
+                ->cascadeOnDelete();
+
+            $table->unsignedTinyInteger('rating');
+            $table->text('review')->nullable();
+
+            $table->unique(['property_id', 'user_id']);
+
+            $table->timestamps();
         });
     }
 

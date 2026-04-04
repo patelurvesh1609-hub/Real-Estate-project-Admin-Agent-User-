@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? 'Agent Panel' }}</title>
+    <title>{{ $title ?? 'Agent Panel - SmartEstate Portal' }}</title>
 
-    {{-- ✅ YOUR AGENT CSS --}}
+    {{-- CSS --}}
     <link rel="stylesheet" href="{{ asset('assets/css/agent.css') }}">
 </head>
 
@@ -14,11 +14,11 @@
 {{-- ================= TOP NAVBAR ================= --}}
 <header class="topbar">
     <div class="brand">
-        <div class="logo"></div>
+        <div class="logo">SE</div>
 
         <div>
-            <h3>Agent Panel</h3>
-            <small>Manage your listings</small>
+            <h3>SmartEstate Portal</h3>
+            <small>Agent Panel</small>
         </div>
     </div>
 
@@ -47,13 +47,13 @@
         <a href="{{ route('agent.properties.index') }}"
            class="menu-link {{ request()->is('agent/properties*') ? 'active' : '' }}">
             Properties
-            <span>Property</span>
+            <span>Manage Listings</span>
         </a>
 
         <a href="{{ url('/agent/profile') }}"
            class="menu-link {{ request()->is('agent/profile*') ? 'active' : '' }}">
             Profile
-            <span>Account</span>
+            <span>Account Settings</span>
         </a>
 
         <div class="menu-divider"></div>
@@ -71,7 +71,7 @@
     <main class="main-content">
 
         <div class="page-header">
-            <h2>{{ $pageTitle ?? '' }}</h2>
+            <h2>{{ $pageTitle ?? 'Dashboard' }}</h2>
 
             @hasSection('actions')
                 <div>@yield('actions')</div>

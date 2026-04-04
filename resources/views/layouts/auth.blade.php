@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ $title ?? 'Real Estate' }}</title>
+
+<title>{{ $title ?? 'SmartEstate Portal' }}</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -42,9 +43,16 @@ body{
     gap:10px;
 }
 
-.logo img{
-    height:34px;
-    width:auto;
+.logo-box{
+    width:36px;
+    height:36px;
+    border-radius:10px;
+    background: linear-gradient(135deg,#4f46e5,#06b6d4);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:900;
 }
 
 /* LINKS */
@@ -63,20 +71,6 @@ body{
 
 .nav-links a:hover{
     color:#2563eb;
-}
-
-/* BUTTON */
-.btn-link{
-    padding:8px 18px;
-    border-radius:10px;
-    border:2px solid #0f172a;
-    color:#0f172a !important;
-    font-weight:700;
-}
-
-.btn-link:hover{
-    border-color:#2563eb;
-    color:#2563eb !important;
 }
 
 /* CENTER */
@@ -154,15 +148,6 @@ input:focus, select:focus{
     background:#111827;
 }
 
-.remember{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    font-size:13px;
-    margin-top:10px;
-    color:#0f172a;
-}
-
 .link{
     text-align:center;
     margin-top:15px;
@@ -201,14 +186,13 @@ input:focus, select:focus{
 <!-- NAVBAR -->
 <div class="navbar">
     <div class="logo">
-        {{-- If you have logo file, put here --}}
-        {{-- <img src="{{ asset('assets/img/logo.svg') }}" alt="logo"> --}}
-        <span>Real Estate</span>
+        <div class="logo-box">SE</div>
+        <span>SmartEstate Portal</span>
     </div>
 
     <div class="nav-links">
-       <a href="{{ route('login') }}">Login</a>
-            <a href="{{ route('register') }}">Register</a>
+        <a href="{{ route('login') }}">Login</a>
+        <a href="{{ route('register') }}">Register</a>
     </div>
 </div>
 

@@ -30,6 +30,7 @@
                     <th>Title</th>
                     <th>Category</th>
                     <th style="width:140px;">Price</th>
+                    <th style="width:130px;">Rating</th>
                     <th style="width:120px;">Status</th>
                     <th style="width:120px;">Featured</th>
                     <th style="width:240px;">Action</th>
@@ -55,6 +56,26 @@
                     </td>
 
                     <td>₹ {{ number_format((float)$p->price, 2) }}</td>
+
+                    <td>
+                        @php
+                            $avgRating = $p->ratings->avg('rating');
+                            $totalRatings = $p->ratings->count();
+                        @endphp
+
+                        @if($totalRatings > 0)
+                            <div style="line-height:1.4;">
+                                <div style="color:#f59e0b; font-weight:700;">
+                                    ⭐ {{ number_format($avgRating, 1) }}
+                                </div>
+                                <small style="color:var(--muted);">
+                                    {{ $totalRatings }} review(s)
+                                </small>
+                            </div>
+                        @else
+                            <span style="color:var(--muted);">No rating</span>
+                        @endif
+                    </td>
 
                     <td>
                         @if($p->status === 'active')
@@ -91,7 +112,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="7" style="padding:14px;color:var(--muted);">
+                    <td colspan="8" style="padding:14px;color:var(--muted);">
                         No properties found.
                     </td>
                 </tr>
@@ -106,11 +127,19 @@
 </div>
 
 <style>
-.click-row{ cursor:pointer; transition:.15s ease; }
-.click-row:hover{ background:rgba(255,255,255,.03); }
+.click-row{
+    cursor:pointer;
+    transition:.15s ease;
+}
+.click-row:hover{
+    background:rgba(255,255,255,.03);
+}
 .table-thumb{
-  width:70px; height:55px; object-fit:cover;
-  border-radius:10px; border:1px solid var(--line);
+    width:70px;
+    height:55px;
+    object-fit:cover;
+    border-radius:10px;
+    border:1px solid var(--line);
 }
 </style>
 

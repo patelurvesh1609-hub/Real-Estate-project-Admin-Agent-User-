@@ -6,23 +6,20 @@
 @section('content')
 
 @php
-    // image path (change uploads/storage as per your project)
     $img = $property->image ? asset('uploads/'.$property->image) : null;
 
-    // status safe (active/inactive/Active/Inactive/1/0)
     $rawStatus = $property->status ?? 'inactive';
     $status = is_numeric($rawStatus)
-        ? ((int)$rawStatus === 1 ? 'active' : 'inactive')
-        : strtolower(trim((string)$rawStatus));
+        ? ((int) $rawStatus === 1 ? 'active' : 'inactive')
+        : strtolower(trim((string) $rawStatus));
 
-    // featured safe (is_featured OR featured)
     $featured = (bool) ($property->is_featured ?? $property->featured ?? false);
+
+    $avgRating = $property->ratings->avg('rating');
+    $totalRatings = $property->ratings->count();
 @endphp
 
 <style>
-
-/* ===== Property Details Page CSS ===== */
-
 .property-card{
     background:#0f1a2e;
     border-radius:16px;
@@ -30,25 +27,26 @@
     box-shadow:0 10px 30px rgba(0,0,0,.25);
 }
 
-/* Header */
 .property-header{
     display:flex;
     justify-content:space-between;
     align-items:center;
     margin-bottom:20px;
+    gap:14px;
 }
 
 .property-header h2{
     margin:0;
     font-size:22px;
+    color:#fff;
 }
 
 .meta{
     color:#a9b4d0;
     font-size:14px;
+    margin-top:6px;
 }
 
-/* Buttons */
 .btn{
     padding:8px 16px;
     border-radius:10px;
@@ -67,13 +65,11 @@
     color:#fff;
 }
 
-/* Layout */
 .property-body{
     display:flex;
     gap:25px;
 }
 
-/* Image */
 .property-image img{
     width:360px;
     height:280px;
@@ -95,7 +91,6 @@
     background:#111c33;
 }
 
-/* Info Grid */
 .info-grid{
     flex:1;
     display:grid;
@@ -127,7 +122,6 @@
     grid-column:span 2;
 }
 
-/* Status Badge */
 .badge{
     padding:5px 12px;
     border-radius:20px;
@@ -145,20 +139,100 @@
     color:#ef4444;
 }
 
-/* Responsive */
+.rating-section{
+    margin-top:24px;
+    background:#111c33;
+    border-radius:14px;
+    padding:20px;
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.rating-summary{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:16px;
+}
+
+.rating-title{
+    margin:0;
+    color:#fff;
+    font-size:18px;
+}
+
+.rating-value{
+    font-size:24px;
+    font-weight:800;
+    color:#f59e0b;
+    margin-top:6px;
+}
+
+.rating-count{
+    color:#a9b4d0;
+    font-size:14px;
+    margin-top:4px;
+}
+
+.review-list{
+    margin-top:10px;
+}
+
+.review-card{
+    background:#0f1a2e;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:12px;
+    padding:14px;
+    margin-bottom:10px;
+}
+
+.review-head{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:8px;
+}
+
+.review-user{
+    color:#fff;
+    font-weight:700;
+}
+
+.review-date{
+    color:#a9b4d0;
+    font-size:12px;
+    margin-top:2px;
+}
+
+.review-stars{
+    color:#f59e0b;
+    font-weight:700;
+}
+
+.review-text{
+    color:#dbe4ff;
+    font-size:14px;
+    line-height:1.6;
+}
+
+.no-review{
+    color:#a9b4d0;
+    font-size:14px;
+}
+
 @media (max-width: 950px){
     .property-body{ flex-direction:column; }
     .property-image img, .no-img{ width:100%; height:240px; }
     .info-grid{ grid-template-columns:1fr; }
     .full{ grid-column:span 1; }
-    .property-header{ flex-direction:column; align-items:flex-start; gap:12px; }
+    .property-header{ flex-direction:column; align-items:flex-start; }
 }
-
 </style>
 
 <div class="property-card">
 
-    {{-- Header --}}
     <div class="property-header">
         <div>
             <h2>{{ $property->title }}</h2>
@@ -176,10 +250,8 @@
         </div>
     </div>
 
-    {{-- Body --}}
     <div class="property-body">
 
-        {{-- Image --}}
         <div class="property-image">
             @if($img)
                 <img src="{{ $img }}" alt="Property Image">
@@ -188,7 +260,6 @@
             @endif
         </div>
 
-        {{-- Info --}}
         <div class="info-grid">
 
             <div class="info-box">
@@ -208,7 +279,7 @@
 
             <div class="info-box">
                 <label>Price</label>
-                <p>₹ {{ number_format((float)($property->price ?? 0)) }}</p>
+                <p>₹ {{ number_format((float) ($property->price ?? 0)) }}</p>
             </div>
 
             <div class="info-box">
@@ -232,6 +303,17 @@
                 <p>{{ $featured ? 'Yes' : 'No' }}</p>
             </div>
 
+            <div class="info-box">
+                <label>Rating</label>
+                <p>
+                    @if($totalRatings > 0)
+                        ⭐ {{ number_format($avgRating, 1) }} / 5
+                    @else
+                        No ratings yet
+                    @endif
+                </p>
+            </div>
+
             <div class="info-box full">
                 <label>Address</label>
                 <p>{{ $property->address ?? '-' }}</p>
@@ -242,6 +324,43 @@
                 <p>{{ $property->description ?: 'No description added.' }}</p>
             </div>
 
+        </div>
+    </div>
+
+    <div class="rating-section">
+        <div class="rating-summary">
+            <div>
+                <h3 class="rating-title">Customer Ratings & Reviews</h3>
+                @if($totalRatings > 0)
+                    <div class="rating-value">⭐ {{ number_format($avgRating, 1) }} / 5</div>
+                    <div class="rating-count">{{ $totalRatings }} review(s)</div>
+                @else
+                    <div class="rating-count">No ratings yet</div>
+                @endif
+            </div>
+        </div>
+
+        <div class="review-list">
+            @forelse($property->ratings->sortByDesc('created_at') as $rating)
+                <div class="review-card">
+                    <div class="review-head">
+                        <div>
+                            <div class="review-user">{{ $rating->user->name ?? 'User' }}</div>
+                            <div class="review-date">{{ $rating->created_at?->format('d M Y, h:i A') }}</div>
+                        </div>
+
+                        <div class="review-stars">
+                            {{ str_repeat('★', (int) $rating->rating) }}{{ str_repeat('☆', 5 - (int) $rating->rating) }}
+                        </div>
+                    </div>
+
+                    <div class="review-text">
+                        {{ $rating->review ?: 'No written review.' }}
+                    </div>
+                </div>
+            @empty
+                <div class="no-review">No customer reviews available.</div>
+            @endforelse
         </div>
     </div>
 

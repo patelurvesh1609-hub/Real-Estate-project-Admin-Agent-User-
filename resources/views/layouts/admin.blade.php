@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? 'Admin Panel - Real Estate' }}</title>
+    <title>{{ $title ?? 'Admin Panel - SmartEstate Portal' }}</title>
 
     <link rel="stylesheet" href="{{ asset('assets/css/admin.css') }}">
     @stack('styles')
@@ -17,9 +17,9 @@
     {{-- Sidebar --}}
     <aside class="sidebar" id="sidebar">
         <div class="brand">
-            <div class="brand-logo">RE</div>
+            <div class="brand-logo">SE</div>
             <div class="brand-text">
-                <div class="brand-title">Real Estate</div>
+                <div class="brand-title">SmartEstate</div>
                 <div class="brand-sub">Admin Panel</div>
             </div>
         </div>
@@ -80,8 +80,6 @@
                 <span class="dot"></span> Profile
             </a>
 
-           
-
         </nav>
     </aside>
 
@@ -90,7 +88,7 @@
 
         {{-- Topbar --}}
         <header class="topbar">
-            <button class="icon-btn" type="button" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+            <button class="icon-btn" type="button" id="sidebarToggle">☰</button>
 
             <div class="topbar-title">
                 {{ $pageTitle ?? 'Dashboard' }}
@@ -114,7 +112,7 @@
 
                     <div class="dropdown" id="dropdown">
                         <a href="{{ route('admin.profile.edit') }}" class="dd-link">Profile</a>
-                       
+
                         <div class="dd-divider"></div>
 
                         <form method="POST" action="{{ route('logout') }}">
@@ -132,7 +130,7 @@
         </section>
 
         <footer class="footer">
-            © {{ date('Y') }} Real Estate Admin
+            © {{ date('Y') }} SmartEstate Portal
         </footer>
 
     </main>
